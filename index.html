@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snaproads · Road editor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo"></span>Snaproads</div>
+  <div class="menu-wrap">
+    <button id="project" aria-expanded="false"><span id="title">Crossing study</span><i data-icon="down"></i></button>
+    <div class="menu" id="files" hidden>
+      <button id="blank">New project</button><button id="rename">Rename project</button>
+      <button id="open">Open JSON…</button><button id="example">Load example</button>
+    </div>
+  </div>
+  <span id="saved"></span>
+  <div class="grow"></div>
+  <button id="undo" title="Undo (Ctrl Z)" data-icon="undo"></button>
+  <button id="redo" title="Redo (Ctrl Shift Z)" data-icon="redo"></button>
+  <div class="sep"></div>
+  <button id="help" title="Controls and shortcuts" data-icon="help"></button>
+  <div class="menu-wrap">
+    <button id="export" aria-expanded="false"><i data-icon="export"></i>Export<i data-icon="down"></i></button>
+    <div class="menu right" id="exports" hidden>
+      <button id="json">Project JSON</button><button id="png">Drawing PNG</button>
+    </div>
+  </div>
+</header>
+<main>
+  <aside>
+    <section>
+      <h2>Road pieces</h2>
+      <div id="parts"></div>
+    </section>
+    <section id="inspector"></section>
+  </aside>
+  <div id="stage">
+    <canvas id="plan" aria-label="Road layout. Choose a piece and click an orange endpoint to connect it."></canvas>
+    <div class="float tools">
+      <button id="select" data-icon="select" title="Select (V)"></button>
+      <button id="pan" data-icon="pan" title="Pan (H)"></button>
+      <span class="sep"></span>
+      <button id="snap" data-icon="snap" title="Snap to ends (S)"></button>
+      <button id="grid" data-icon="grid" title="Grid (G)"></button>
+    </div>
+    <div class="float views">
+      <button id="scale">To scale</button><button id="diagram">Schematic</button>
+    </div>
+    <div class="float zoom">
+      <button id="minus" title="Zoom out" data-icon="minus"></button>
+      <button id="percent" title="Reset zoom"></button>
+      <button id="plus" title="Zoom in" data-icon="plus"></button>
+      <span class="sep"></span>
+      <button id="fit" title="Fit drawing (F)" data-icon="fit"></button>
+    </div>
+    <div id="ruler"></div><div id="toast" role="status" hidden></div>
+  </div>
+</main>
+<footer><span id="hint"></span><span class="grow"></span><span id="count"></span><span id="coords"></span></footer>
+<input id="upload" type="file" accept=".json" hidden>
+<dialog id="manual"><button class="close" data-icon="close" title="Close"></button>
+  <h2>Using Snaproads</h2>
+  <p>Pick a road piece, then click a plus to grow from an open end. Click the grid to start a separate road. Click a plus directly to extend with a straight.</p>
+  <p>Attached pieces follow the parent’s heading, lane count and width. Matching ends close automatically. Changing a dimension can reopen a loop. Crossed lines alone don’t create a junction.</p>
+  <p>Drag a road to move its whole connected tree. Delete a piece to free its branches. Drag empty space to pan and scroll to zoom.</p>
+  <dl><dt>1 – 6</dt><dd>Pick a piece</dd><dt>V / Esc</dt><dd>Return to selection</dd><dt>R</dt><dd>Rotate a free piece 45°</dd><dt>H / Space</dt><dd>Pan / hold to pan</dd><dt>F</dt><dd>Fit drawing</dd><dt>G / S</dt><dd>Toggle grid / snapping</dd><dt>Ctrl Z / Ctrl Shift Z</dt><dd>Undo / redo</dd></dl>
+  <p>Concept sketches only. Markings are illustrative. The editor does not check engineering standards, overlaps or vehicle clearance. Export JSON to keep a backup.</p>
+</dialog>
+<script src="geometry.js"></script>
+<script src="render.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
